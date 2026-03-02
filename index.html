@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD - Usuários</title>
+
+  <!-- FIX: Bootstrap 5 CSS (pra combinar com o JS v5 que você já usa) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+  <div>
+    <h1 class="text-center">CRUD - Usuários</h1>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <!-- FIX: adiciona id que seu JS procura -->
+        <a href="#" id="btnAdicionarUsuario" class="btn btn-primary mb-3">Adicionar Usuário</a>
+      </div>
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Nome</th>
+          <th scope="col">Email</th>
+          <th scope="col">Telefone</th>
+          <th scope="col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+          <td>Henrique</td>
+          <!-- FIX: remove aspas sobrando -->
+          <td>henrique@gmail.com</td>
+          <td>(11) 99999-9999</td>
+          <td>
+            <!-- opcional: se quiser que o JS ache por classe depois -->
+            <a href="#" class="btn btn-sm btn-primary btn-editar">Editar</a>
+            <a href="#" class="btn btn-sm btn-danger btn-excluir">Excluir</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="text-center mt-4">
+      <div class="footer-conteudo">
+
+        <!-- FIX: class="..." (estava class"footer-box") -->
+        <div class="footer-box">
+          <img src="/static/img/logo.png" alt="logo do senai" />
+          <p>&copy; 2024 CRUD - Usuários. Todos os direitos reservados.
+            Desenvolvido por <a href="https://github.com/Rickzin2007"><strong>GitHub</strong></a>
+          </p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Contato</h3>
+          <p>Contato: <a href="mailto:henrique@gmail.com">henrique@gmail.com</a></p>
+          <p>Endereço: Av. Brasil, 158 - Taguatinga, DF</p>
+          <p>
+            <!-- FIX: troca <icon> por <i> -->
+            <i class="fas fa-phone"></i> Telefone: (61) 1234-5678
+          </p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Siga-nos</h3>
+          <p>Contato: <a href="mailto:henrique@gmail.com">henrique.luz@aluno.senai.br</a></p>
+          <p>Endereço: Av. Brasil, 158 - Taguatinga, DF</p>
+
+          <a href="https://www.instagram.com">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.facebook.com">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener">
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="usuarioModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitulo">Usuário</h5>
+
+            <!-- FIX: botão fechar do Bootstrap 5 -->
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="usuarioForm">
+
+              <!-- FIX: hidden input fechado e com id que seu JS usa -->
+              <input type="hidden" id="modalindex" value="">
+
+              <div class="mb-3">
+                <label for="inputNome" class="form-label">Nome</label>
+                <!-- FIX: id igual ao JS (inputNome) -->
+                <input type="text" class="form-control" id="inputNome">
+              </div>
+
+              <div class="mb-3">
+                <label for="inputEmail" class="form-label">Email</label>
+                <!-- FIX: id igual ao JS (inputEmail) -->
+                <input type="email" class="form-control" id="inputEmail">
+              </div>
+
+              <div class="mb-3">
+                <label for="inputTelefone" class="form-label">Telefone</label>
+                <!-- FIX: id igual ao JS (inputTelefone) -->
+                <input type="text" class="form-control" id="inputTelefone">
+              </div>
+
+              <button type="submit" class="btn btn-primary">Salvar</button>
+            </form>
+          </div>
+
+          <!-- FIX: seu modal-footer tinha botões duplicados; deixei só os padrões -->
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap 5 JS (você já tinha, só mantive) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
